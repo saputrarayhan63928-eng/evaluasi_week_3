@@ -3,193 +3,195 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Keranjang Belanja</title>
+  <title>Kontak Kami</title>
   <style>
     :root {
-      --bg: #f5f7fa;
-      --card: #ffffff;
       --primary: #2563eb;
       --secondary: #1e40af;
-      --border: #e5e7eb;
+      --bg: #f9fafb;
       --text: #1f2937;
+      --white: #ffffff;
       --muted: #6b7280;
-      --radius: 12px;
+      --radius: 10px;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", sans-serif;
+    }
 
     body {
       background-color: var(--bg);
-      display: flex;
-      flex-direction: column;
-      min-height: 100vh;
-      padding: 30px;
       color: var(--text);
+      line-height: 1.6;
     }
 
-    h1 {
+    header {
+      background-color: var(--primary);
+      color: white;
       text-align: center;
-      margin-bottom: 30px;
-      color: var(--primary);
+      padding: 30px 20px;
     }
 
-    .cart-container {
+    header h1 {
+      font-size: 2rem;
+      margin-bottom: 8px;
+    }
+
+    header p {
+      opacity: 0.9;
+    }
+
+    .container {
       max-width: 900px;
-      margin: 0 auto;
-      background: var(--card);
-      border-radius: var(--radius);
-      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
-      padding: 20px;
+      margin: 40px auto;
+      padding: 0 20px;
     }
 
-    table {
-      width: 100%;
-      border-collapse: collapse;
+    .contact-info {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 25px;
+      margin-bottom: 30px;
+    }
+
+    .contact-info h2 {
+      color: var(--primary);
+      margin-bottom: 15px;
+    }
+
+    .contact-item {
+      margin-bottom: 12px;
+    }
+
+    .contact-item strong {
+      color: var(--secondary);
+    }
+
+    form {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+      padding: 25px;
+    }
+
+    form h2 {
+      color: var(--primary);
       margin-bottom: 20px;
     }
 
-    thead {
-      background-color: var(--primary);
-      color: white;
+    .form-group {
+      margin-bottom: 15px;
     }
 
-    th, td {
-      padding: 12px;
-      text-align: left;
-    }
-
-    tbody tr {
-      border-bottom: 1px solid var(--border);
-    }
-
-    tbody tr:hover {
-      background-color: #f9fafb;
-    }
-
-    .product-info {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .product-info img {
-      width: 60px;
-      height: 60px;
-      border-radius: 8px;
-      object-fit: cover;
-    }
-
-    .quantity {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      background: #f3f4f6;
-      padding: 4px 10px;
-      border-radius: 6px;
-    }
-
-    .quantity span {
-      background: var(--primary);
-      color: #fff;
-      width: 24px;
-      height: 24px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      border-radius: 4px;
-      cursor: pointer;
-      user-select: none;
-    }
-
-    .cart-summary {
-      display: flex;
-      justify-content: flex-end;
-      gap: 20px;
-      align-items: center;
-      flex-wrap: wrap;
-    }
-
-    .total {
-      font-size: 1.2rem;
+    label {
+      display: block;
+      margin-bottom: 6px;
       font-weight: bold;
+      color: var(--text);
     }
 
-    .checkout-btn {
-      background-color: var(--primary);
-      color: white;
-      padding: 12px 22px;
-      border: none;
+    input, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #d1d5db;
       border-radius: var(--radius);
       font-size: 1rem;
+      transition: border 0.2s;
+    }
+
+    input:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    button {
+      display: inline-block;
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 12px 25px;
+      font-size: 1rem;
+      border-radius: var(--radius);
       cursor: pointer;
       transition: background 0.2s;
     }
 
-    .checkout-btn:hover {
+    button:hover {
       background-color: var(--secondary);
     }
 
     footer {
       text-align: center;
-      margin-top: 30px;
-      color: var(--muted);
+      margin-top: 50px;
+      padding: 20px;
+      background: var(--secondary);
+      color: white;
       font-size: 0.9rem;
     }
 
-    @media (max-width: 700px) {
-      th, td { font-size: 14px; }
-      .product-info img { width: 45px; height: 45px; }
-      .checkout-btn { width: 100%; text-align: center; }
+    @media (max-width: 600px) {
+      header h1 { font-size: 1.6rem; }
+      form, .contact-info { padding: 20px; }
     }
   </style>
 </head>
 <body>
 
-  <h1>Keranjang Belanja</h1>
+  <header>
+    <h1>Hubungi Kami</h1>
+    <p>Kami senang mendengar dari Anda — silakan kirim pesan atau pertanyaan Anda!</p>
+  </header>
 
-  <div class="cart-container">
-    <table>
-      <thead>
-        <tr>
-          <th>Produk</th>
-          <th>Harga</th>
-          <th>Jumlah</th>
-          <th>Subtotal</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td>
-            <div class="product-info">
-              <img src="https://via.placeholder.com/60" alt="Produk 1">
-              <span>Headphone Bluetooth</span>
-            </div>
-          </td>
-          <td>Rp350.000</td>
-          <td><div class="quantity"><span>-</span>1<span>+</span></div></td>
-          <td>Rp350.000</td>
-        </tr>
-        <tr>
-          <td>
-            <div class="product-info">
-              <img src="https://via.placeholder.com/60" alt="Produk 2">
-              <span>Keyboard Mekanik</span>
-            </div>
-          </td>
-          <td>Rp500.000</td>
-          <td><div class="quantity"><span>-</span>2<span>+</span></div></td>
-          <td>Rp1.000.000</td>
-        </tr>
-      </tbody>
-    </table>
-
-    <div class="cart-summary">
-      <span class="total">Total: Rp1.350.000</span>
-      <button class="checkout-btn">Lanjut ke Pembayaran</button>
+  <div class="container">
+    <div class="contact-info">
+      <h2>Informasi Kontak</h2>
+      <div class="contact-item">
+        <strong>Alamat:</strong> Jl. Isekai Eps 13 Season 3
+      </div>
+      <div class="contact-item">
+        <strong>Telepon:</strong> 088823388
+      </div>
+      <div class="contact-item">
+        <strong>Email:</strong> tkelektronik@gmail.com
+      </div>
+      <div class="contact-item">
+        <strong>Jam Operasional:</strong> Senin - Jumat, 09:00 - 18:00 WIB
+      </div>
     </div>
+
+    <form>
+      <h2>Formulir Kontak</h2>
+      <div class="form-group">
+        <label for="name">Nama Lengkap</label>
+        <input type="text" id="name" placeholder="Masukkan nama Anda" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Alamat Email</label>
+        <input type="email" id="email" placeholder="contoh@email.com" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Pesan</label>
+        <textarea id="message" placeholder="Tulis pesan Anda..." required></textarea>
+      </div>
+
+      <button type="submit">Kirim Pesan</button>
+    </form>
   </div>
 
-  <footer>© 2025 TokoOnline. Semua Hak Dilindungi.</footer>
+  <footer>
+    © 2025 TokoOnline. Semua Hak Dilindungi.
+  </footer>
 
 </body>
 </html>
