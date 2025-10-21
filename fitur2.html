@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Login - TechStore</title>
+
+  <!-- CSS only -->
+  <style>
+    :root{
+      --bg: #f5f7fb;
+      --card: #ffffff;
+      --primary: #3673d9;
+      --muted: #6b7280;
+      --radius: 12px;
+      --maxw: 420px;
+      --gap: 14px;
+      font-family: "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0}
+    body{
+      background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 100%);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      color:#0f172a;
+    }
+
+    .wrapper{
+      width:100%;
+      max-width:1100px;
+      display:grid;
+      grid-template-columns: 1fr 440px;
+      gap:36px;
+      align-items:center;
+    }
+
+    /* Left promo / hero */
+    .hero{
+      padding:28px;
+      border-radius:var(--radius);
+    }
+    .hero h1{margin:0 0 8px;font-size:28px}
+    .hero p{margin:0;color:var(--muted);line-height:1.5}
+
+    /* Card (form) */
+    .card{
+      background:var(--card);
+      border-radius:var(--radius);
+      box-shadow: 0 8px 30px rgba(2,6,23,0.08);
+      padding:26px;
+      max-width:var(--maxw);
+      width:100%;
+    }
+    .brand{display:flex;gap:12px;align-items:center;margin-bottom:18px}
+    .logo{
+      width:48px;height:48px;border-radius:10px;
+      background:linear-gradient(135deg,var(--primary),#7b5bdc);
+      display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:18px;
+    }
+    h2{margin:0;font-size:18px}
+
+    form{display:flex;flex-direction:column;gap:var(--gap)}
+    label{font-size:13px;color:var(--muted)}
+    .input{
+      display:flex;align-items:center;padding:10px 12px;border-radius:10px;border:1px solid #e8edf7;background:#fbfdff;
+    }
+    .input input{
+      border:0;outline:none;background:transparent;font-size:15px;width:100%;
+    }
+
+    .row{
+      display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)
+    }
+
+    .btn{
+      display:inline-block;padding:11px 14px;border-radius:10px;border:0;background:var(--primary);
+      color:#fff;font-weight:600;cursor:pointer;text-align:center;
+    }
+    .btn.ghost{background:transparent;border:1px solid #e6e9ef;color:var(--primary)}
+
+    .small{font-size:13px;color:var(--muted)}
+    .divider{height:1px;background:#eef3fb;margin:14px 0;border-radius:4px}
+
+    .socials{display:flex;gap:10px}
+    .socials .sbtn{
+      flex:1;padding:10px;border-radius:10px;border:1px solid #e6e9ef;background:#fff;font-size:14px;cursor:pointer;
+    }
+
+    footer{margin-top:14px;text-align:center;font-size:13px;color:var(--muted)}
+
+    @media (max-width:980px){
+      .wrapper{grid-template-columns:1fr;gap:20px;padding:0 6px}
+      .card{margin:0 auto}
+    }
+  </style>
+</head>
+<body>
+  <div class="wrapper" role="main">
+    <!-- HERO / Info -->
+    <div class="hero" aria-hidden="false">
+      <h1>Selamat datang di TechStore</h1>
+      <p>Masuk untuk melihat pesanan, mengelola akun, dan mendapatkan penawaran eksklusif.</p>
+
+      <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
+        <div style="width:84px;height:56px;border-radius:10px;background:linear-gradient(135deg,#4A90E2,#7b5bdc);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:20px">TS</div>
+        <div>
+          <div style="font-weight:700">TechStore</div>
+          <div class="small">Toko elektronik online terpercaya</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- LOGIN CARD (HTML + CSS only) -->
+    <section class="card" aria-labelledby="login-title">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">TS</div>
+        <h2 id="login-title">Masuk ke akunmu</h2>
+      </div>
+
+      <!-- NOTE: form tidak melakukan aksi (no JS). Tambahkan atribut action/method untuk integrasi server -->
+      <form action="#" method="post" novalidate>
+        <div>
+          <label for="email">Email</label>
+          <div class="input">
+            <input id="email" name="email" type="email" placeholder="nama@contoh.com" required aria-required="true">
+          </div>
+        </div>
+
+        <div>
+          <label for="password">Kata sandi</label>
+          <div class="input">
+            <input id="password" name="password" type="password" placeholder="Masukkan kata sandi" required aria-required="true" minlength="6">
+          </div>
+        </div>
+
+        <div class="row" style="margin-top:4px">
+          <label style="display:flex;align-items:center;gap:8px">
+            <input type="checkbox" name="remember" aria-label="Ingat saya">
+            <span class="small">Ingat saya</span>
+          </label>
+          <a href="#" class="small">Lupa kata sandi?</a>
+        </div>
+
+        <div>
+          <button type="submit" class="btn">Masuk</button>
+        </div>
+
+        <div class="divider" role="separator" aria-hidden="true"></div>
+
+        <div class="small" style="text-align:center">Atau masuk dengan</div>
+        <div class="socials" style="margin-top:8px">
+          <button type="button" class="sbtn" aria-label="Masuk dengan Google">Google</button>
+          <button type="button" class="sbtn" aria-label="Masuk dengan Facebook">Facebook</button>
+        </div>
+
+        <footer>
+          Belum punya akun? <a href="#" style="color:var(--primary);text-decoration:none">Daftar</a>
+        </footer>
+      </form>
+    </section>
+  </div>
+</body>
+</html>
