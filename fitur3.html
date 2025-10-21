@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Keranjang Belanja</title>
+  <style>
+    :root {
+      --bg: #f5f7fa;
+      --card: #ffffff;
+      --primary: #2563eb;
+      --secondary: #1e40af;
+      --border: #e5e7eb;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --radius: 12px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      padding: 30px;
+      color: var(--text);
+    }
+
+    h1 {
+      text-align: center;
+      margin-bottom: 30px;
+      color: var(--primary);
+    }
+
+    .cart-container {
+      max-width: 900px;
+      margin: 0 auto;
+      background: var(--card);
+      border-radius: var(--radius);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+      padding: 20px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 20px;
+    }
+
+    thead {
+      background-color: var(--primary);
+      color: white;
+    }
+
+    th, td {
+      padding: 12px;
+      text-align: left;
+    }
+
+    tbody tr {
+      border-bottom: 1px solid var(--border);
+    }
+
+    tbody tr:hover {
+      background-color: #f9fafb;
+    }
+
+    .product-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .product-info img {
+      width: 60px;
+      height: 60px;
+      border-radius: 8px;
+      object-fit: cover;
+    }
+
+    .quantity {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #f3f4f6;
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .quantity span {
+      background: var(--primary);
+      color: #fff;
+      width: 24px;
+      height: 24px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 4px;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: flex-end;
+      gap: 20px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .total {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+
+    .checkout-btn {
+      background-color: var(--primary);
+      color: white;
+      padding: 12px 22px;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 1rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .checkout-btn:hover {
+      background-color: var(--secondary);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 700px) {
+      th, td { font-size: 14px; }
+      .product-info img { width: 45px; height: 45px; }
+      .checkout-btn { width: 100%; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Keranjang Belanja</h1>
+
+  <div class="cart-container">
+    <table>
+      <thead>
+        <tr>
+          <th>Produk</th>
+          <th>Harga</th>
+          <th>Jumlah</th>
+          <th>Subtotal</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <div class="product-info">
+              <img src="https://via.placeholder.com/60" alt="Produk 1">
+              <span>Headphone Bluetooth</span>
+            </div>
+          </td>
+          <td>Rp350.000</td>
+          <td><div class="quantity"><span>-</span>1<span>+</span></div></td>
+          <td>Rp350.000</td>
+        </tr>
+        <tr>
+          <td>
+            <div class="product-info">
+              <img src="https://via.placeholder.com/60" alt="Produk 2">
+              <span>Keyboard Mekanik</span>
+            </div>
+          </td>
+          <td>Rp500.000</td>
+          <td><div class="quantity"><span>-</span>2<span>+</span></div></td>
+          <td>Rp1.000.000</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="cart-summary">
+      <span class="total">Total: Rp1.350.000</span>
+      <button class="checkout-btn">Lanjut ke Pembayaran</button>
+    </div>
+  </div>
+
+  <footer>© 2025 TokoOnline. Semua Hak Dilindungi.</footer>
+
+</body>
+</html>
